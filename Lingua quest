@@ -1,0 +1,178 @@
+git clone https://github.com/linguaquest-launch.git
+cd linguaquest-launchlinguaquest-launch/
+├── package.json
+├── pages/
+│   ├── index.js
+│   └── api/
+│       └── waitlist.js
+├── styles.css
+{
+  "name": "linguaquest-launch",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.1.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}
+import { useState } from "react";
+import "../styles.css";
+
+export default function Home() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState(null);
+
+  const submit = async () => {
+    const res = await fetch("/api/waitlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+
+    setStatus(res.ok ? "success" : "error");
+  };
+
+  return (
+    <main className="container">
+      <h1>Learn Languages by Fixing Your Mistakes</h1>
+      <p className="subtitle">
+        LinguaQuest helps you master languages using real memory science,
+        AI explanations, and ethical motivation.
+      </p>
+
+      <div className="waitlist">
+        <input
+          placeholder="you@email.com"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+        />
+        <button onClick={submit}>Join Early Access</button>
+      </div>
+
+      {status === "success" && <p className="success">You're in 🎉</p>}
+      {status === "error" && <p className="error">Error. Try again.</p>}
+    </main>
+  );
+}
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).end();
+  }
+
+  const { email } = req.body;
+
+  if (!email || !email.includes("@")) {
+    return res.status(400).json({ error: "Invalid email" });
+  }
+
+  console.log("New waitlist signup:", email);
+
+  res.status(200).json({ ok: 
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 64px);
+}
+
+.subtitle {
+  max-width: 640px;
+  color: #9ca3af;
+}
+
+.waitlist {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+input {
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  min-width: 260px;
+}
+
+button {
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: #22c55e;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.success { color: #22c55e; margin-top: 16px; }
+.error { color: #ef4444; margin-top: 16px; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 64px);
+}
+
+.subtitle {
+  max-width: 640px;
+  color: #9ca3af;
+}
+
+.waitlist {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+input {
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  min-width: 260px;
+}
+
+button {
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: #22c55e;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.success { color: #22c55e; margin-top: 16px; }
+.error { color: #ef4444; margin-top: 16px; }
+git add .
+git commit -m "Initial LinguaQuest launch site"
+git push origin main
